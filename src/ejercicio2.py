@@ -10,5 +10,14 @@ def divide_cadena(texto: str) -> tuple[str, str]:
     tuple[str, str]: Una tupla con dos cadenas, la primera con los caracteres en posiciones pares
                      y la segunda con los caracteres en posiciones impares.
     """
-    # TODO: Borra este comentario y la instrucción pass, e implementa la función
-    pass
+    cadena_par = ""
+    cadena_impar = ""
+
+    for pos, letra in enumerate(texto):
+        if pos % 2 == 0:
+            cadena_par += letra
+
+        else:
+            cadena_impar += letra
+
+    return (cadena_par, cadena_impar)

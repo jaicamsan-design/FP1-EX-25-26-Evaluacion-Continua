@@ -186,9 +186,9 @@ def test_categoria_mayor_gasto():
 # Descomenta las pruebas que quieras ejecutar #
 ###############################################
 
-#test_convierte_binario_a_decimal()
-#test_divide_cadena()
-#test_mayor_area()
+test_convierte_binario_a_decimal()
+test_divide_cadena()
+test_mayor_area()
 #test_calcula_racha_maxima()
 #test_es_matriz_identidad()
 #test_actualiza_stock()
