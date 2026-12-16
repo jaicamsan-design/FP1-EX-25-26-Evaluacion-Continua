@@ -14,5 +14,21 @@ def actualiza_stock(ventas: list[tuple[str, int]], stock: dict[str, int]) -> lis
     Devuelve:
     list[tuple[str, int]]: Lista de tuplas con los nombres de los productos y las cantidades no vendidas por falta de stock.
     """
-    # TODO: Borra este comentario y la instrucción pass, e implementa la función
-    pass
+    copia_ventas = ventas.copy()
+    resultado = []
+    
+    for producto, cant_vendida in copia_ventas:
+        if producto in stock:
+            if cant_vendida > stock[producto]:
+                resultado.append((producto, cant_vendida - stock[producto]))        
+                stock[producto] = 0
+
+            else:
+                stock[producto] -= cant_vendida
+
+        else:
+            stock[producto] = 0
+            resultado.append((producto, cant_vendida))
+            
+
+    return resultado

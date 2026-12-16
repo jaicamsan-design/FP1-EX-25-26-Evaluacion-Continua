@@ -10,5 +10,20 @@ def es_matriz_identidad(mat: list[list[int]]) -> bool:
     Devuelve:
     bool: True si la matriz es una matriz identidad, False en caso contrario.
     """
-    # TODO: Borra este comentario y la instrucción pass, e implementa la función
-    pass
+    if len(mat) == 0:
+        return False
+    
+    if len(mat) != len(mat[0]):
+        return False
+
+    for i, fila in enumerate(mat):
+        for j, elemento in enumerate(fila):
+            if i == j:
+                if mat[i][j] != 1:
+                    return False
+
+            else:
+                if mat[i][j] != 0:
+                    return False
+            
+    return True
