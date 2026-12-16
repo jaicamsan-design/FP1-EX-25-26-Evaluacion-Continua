@@ -23,4 +23,10 @@ def calcula_precio_total_ultimos_dias(productos: list[Producto], dias: int, fech
     float: El precio total de los productos comprados en los últimos 'dias' días.
     """
     # TODO: Borra este comentario y la instrucción pass, e implementa la función
-    pass
+    precio_total = 0
+
+    for p in productos:
+        if p.fecha_compra >= fecha_actual - timedelta(dias):
+            precio_total += p.precio
+
+    return precio_total

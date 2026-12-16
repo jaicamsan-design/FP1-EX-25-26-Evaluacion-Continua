@@ -20,5 +20,23 @@ def categoria_mayor_gasto(productos: list[Producto]) -> tuple[str, float] | None
     Devuelve:
     tuple[str, float] | None: La categoría con el mayor gasto total y el gasto total, o None si la lista de productos está vacía.
     """
-    # TODO: Borra este comentario y la instrucción pass, e implementa la función
-    pass
+    resultado = None
+    max_precio = -1
+
+    if len(productos) == 0:
+       return None
+
+    lista_categoria_gastos = {}
+    for p in productos:
+        if p.categoria not in lista_categoria_gastos:
+            lista_categoria_gastos[p.categoria] = p.precio
+
+        else:
+            lista_categoria_gastos[p.categoria] += p.precio
+
+    for categoria, precio in lista_categoria_gastos.items():
+        if resultado == None or precio > max_precio:
+            resultado = (categoria, precio)
+            max_precio = precio
+
+    return resultado
